@@ -329,3 +329,20 @@ section { position: relative; z-index: 1; }
   .model-word { font-size: 22vw; }
   .hero-cta .btn { flex: 1; }
 }
+
+/* ---------- facebook links ---------- */
+.nav-actions { display: flex; align-items: center; gap: 8px; }
+.fb-btn { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #1877f2; color: #fff; transition: transform .2s; }
+.fb-btn:hover { transform: scale(1.08); }
+.btn-fb { background: #1877f2; color: #fff; box-shadow: 0 10px 30px -10px rgba(24, 119, 242, .7); }
+.btn-fb:hover { transform: translateY(-3px); }
+.foot-fb { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 99px; background: rgba(24, 119, 242, .15); color: #8db8ff; font-weight: 600; }
+.foot-fb:hover { background: #1877f2; color: #fff; }
+.stats .stat-link { display: block; padding: 18px; border-radius: 20px; border: 1px solid rgba(24, 119, 242, .5); background: rgba(24, 119, 242, .1); transition: background .2s; }
+.stats .stat-link:hover { background: rgba(24, 119, 242, .2); }
+.stats .stat-link span { font-size: 13px; color: #8db8ff; }
+@media (max-width: 760px) {
+  .fb-btn { width: 36px; height: 36px; }
+  .stats .stat-link { padding: 12px 10px; border-radius: 16px; }
+  .stats .stat-link span { font-size: 11px; }
+}
