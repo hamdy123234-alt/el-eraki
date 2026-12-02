@@ -346,3 +346,4 @@ section { position: relative; z-index: 1; }
   .stats .stat-link { padding: 12px 10px; border-radius: 16px; }
   .stats .stat-link span { font-size: 11px; }
 }
+.foot-seo { flex-basis: 100%; order: 3; margin: 6px 0 0; font-size: 12px; line-height: 1.8; color: var(--mute); opacity: .75; }

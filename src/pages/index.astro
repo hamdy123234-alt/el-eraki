@@ -20,6 +20,46 @@ const fbIcon = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="tru
 const wa = (text) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 const first = products[0];
 
+// What Google reads about the shop. Only facts we have — no opening hours or map
+// coordinates until the owner gives them.
+const pageUrl = new URL(B, Astro.site).href;
+const seoTitle = `${site.fullName} — لابتوبات وإكسسوارات كمبيوتر في السنطة، الغربية`;
+const seoDesc = `محل ${site.fullName} في ${site.address} (${site.street}): لابتوبات Dell و HP فئة الأعمال، سماعات، ماوس وكيبورد جيمنج، فلاشات وهاردات SSD، راوترات وشبكات، كاميرات مراقبة، رسيفرات وTV Box. اطلب على واتساب ${site.phone}.`;
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': ['ElectronicsStore', 'ComputerStore'],
+      '@id': pageUrl + '#store',
+      name: site.fullName,
+      alternateName: [site.name, site.nameEn, 'العراقي السنطة', 'El Eraky Tech'],
+      description: seoDesc,
+      url: pageUrl,
+      logo: new URL(asset('apple-touch-icon.png'), Astro.site).href,
+      image: [new URL(asset('og.jpg'), Astro.site).href, new URL(asset('img/store.webp'), Astro.site).href],
+      telephone: '+' + site.whatsapp,
+      email: site.email,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: site.street,
+        addressLocality: 'السنطة',
+        addressRegion: 'الغربية',
+        postalCode: '31111',
+        addressCountry: 'EG',
+      },
+      areaServed: ['السنطة', 'الغربية', 'طنطا'],
+      sameAs: [site.facebook],
+      contactPoint: { '@type': 'ContactPoint', telephone: '+' + site.whatsapp, contactType: 'sales', availableLanguage: ['ar'] },
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'منتجات العراقي',
+        itemListElement: catalog.categories.map((c) => ({ '@type': 'OfferCatalog', name: c.name })),
+      },
+    },
+    { '@type': 'WebSite', '@id': pageUrl + '#site', url: pageUrl, name: site.fullName, inLanguage: 'ar-EG', publisher: { '@id': pageUrl + '#store' } },
+  ],
+};
+
 const icons = {
   laptop: '<path d="M5 6h22v14H5z"/><path d="M2 24h28l-2 3H4z"/>',
   pc: '<rect x="4" y="4" width="11" height="24" rx="2"/><circle cx="9.5" cy="10" r="2"/><path d="M7 20h5M18 8h10v12H18zM21 24h4"/>',
@@ -38,11 +78,19 @@ const icons = {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>{site.fullName} | لابتوبات وكمبيوتر وكاميرات مراقبة — السنطة</title>
-  <meta name="description" content={`${site.fullName} — ${site.tagline}. لابتوبات Dell و HP، تجميعات جيمنج، شاشات، كاميرات مراقبة، شبكات وصيانة في ${site.address}.`} />
+  <title>{seoTitle}</title>
+  <meta name="description" content={seoDesc} />
+  <link rel="canonical" href={pageUrl} />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="geo.region" content="EG-GH" />
+  <meta name="geo.placename" content="السنطة، الغربية" />
+  <meta property="og:locale" content="ar_EG" />
+  <link rel="sitemap" type="application/xml" href={asset('sitemap.xml')} />
+  {site.googleVerification && <meta name="google-site-verification" content={site.googleVerification} />}
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   <meta name="theme-color" content="#050a1f" />
   <link rel="icon" href={asset("favicon.png")} />
-  <meta property="og:title" content={site.fullName} />
+  <meta property="og:title" content={seoTitle} />
   <meta property="og:description" content={site.tagline} />
   <link rel="apple-touch-icon" href={asset("apple-touch-icon.png")} />
   <meta property="og:type" content="website" />
@@ -306,6 +354,7 @@ const icons = {
     <div class="foot-row">
       <a href="#top" class="brand"><Logo size={34} /><span class="brand-txt"><b>{site.name}</b><small>للخدمات التكنولوجية</small></span></a>
       <a class="foot-fb" href={site.facebook} target="_blank" rel="noopener"><Fragment set:html={fbIcon} /><span>تابعنا على فيسبوك · {site.followers} متابع</span></a>
+      <p class="foot-seo">{site.fullName} — محل لابتوبات وإكسسوارات كمبيوتر وموبايل في {site.address}، {site.street}. لابتوبات Dell و HP، سماعات، ماوس وكيبورد، فلاشات وهاردات، راوترات، كاميرات مراقبة، رسيفرات و TV Box.</p>
       <span>© {new Date().getFullYear()} {site.fullName} — {site.address}</span>
     </div>
   </footer>
