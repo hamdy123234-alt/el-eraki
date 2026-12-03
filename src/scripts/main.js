@@ -143,3 +143,41 @@ $$('[data-count]').forEach((el) => {
 });
 
 window.addEventListener('load', () => ScrollTrigger.refresh());
+
+/* ---------- category band on touch devices ----------
+   Moves by scrolling, one whole pixel at a time, instead of a CSS transform. */
+(() => {
+  const band = document.querySelector('.marquee');
+  if (!band || reduce) return;
+  const touch = matchMedia('(hover: none), (max-width: 760px)');
+  const SPEED = 40; // px per second
+  let last = 0, acc = 0, running = false, visible = true, held = false, resumeAt = 0, raf = 0;
+
+  function step(t) {
+    raf = requestAnimationFrame(step);
+    if (!last) { last = t; return; }
+    const dt = Math.min(t - last, 100) / 1000; last = t;
+    if (!visible || held || t < resumeAt) return;
+    acc += SPEED * dt;
+    const px = Math.floor(acc);
+    if (!px) return;
+    acc -= px;
+    const half = band.scrollWidth / 2;
+    let next = band.scrollLeft + px;
+    if (next >= half) next -= half; // second copy is identical, so this jump is invisible
+    band.scrollLeft = next;
+  }
+  function start() { if (running) return; running = true; last = 0; raf = requestAnimationFrame(step); }
+  function stop() { running = false; cancelAnimationFrame(raf); }
+  function sync() { touch.matches ? start() : stop(); }
+
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(band);
+  band.addEventListener('touchstart', () => { held = true; }, { passive: true });
+  band.addEventListener('touchend', () => { held = false; resumeAt = performance.now() + 1500; }, { passive: true });
+  band.addEventListener('scroll', () => { // keep a swiped band inside the loop
+    const half = band.scrollWidth / 2;
+    if (band.scrollLeft >= half) band.scrollLeft -= half;
+  }, { passive: true });
+  touch.addEventListener('change', sync);
+  sync();
+})();
