@@ -317,7 +317,9 @@ section { position: relative; z-index: 1; }
   .wa-float { width: 54px; height: 54px; bottom: 16px; inset-inline-start: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  /* run each animation once, instantly: shrinking a looping animation to .01ms made it
+     jump every frame (the category band "shook" on iPhones with Reduce Motion on) */
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
 /* grid children must be allowed to shrink below their content width */

@@ -148,9 +148,9 @@ window.addEventListener('load', () => ScrollTrigger.refresh());
    Moves by scrolling, one whole pixel at a time, instead of a CSS transform. */
 (() => {
   const band = document.querySelector('.marquee');
-  if (!band || reduce) return;
+  if (!band) return; // the owner wants it moving even with Reduce Motion: it just goes slower
   const touch = matchMedia('(hover: none), (max-width: 760px)');
-  const SPEED = 40; // px per second
+  const SPEED = reduce ? 22 : 40; // px per second
   let last = 0, acc = 0, running = false, visible = true, held = false, resumeAt = 0, raf = 0;
 
   function step(t) {
