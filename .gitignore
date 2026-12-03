@@ -4,3 +4,5 @@ dist/
 # raw client photos and work files stay on this PC only
 source-images/
 cutouts/
+
+.vercel

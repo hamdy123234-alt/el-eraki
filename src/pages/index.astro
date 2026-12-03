@@ -22,7 +22,8 @@ const first = products[0];
 
 // What Google reads about the shop. Only facts we have — no opening hours or map
 // coordinates until the owner gives them.
-const pageUrl = new URL(B, Astro.site).href;
+// main address (Vercel); the GitHub Pages copy points Google here too
+const pageUrl = site.url || new URL(B, Astro.site).href;
 const seoTitle = `${site.fullName} — لابتوبات وإكسسوارات كمبيوتر في السنطة، الغربية`;
 const seoDesc = `محل ${site.fullName} في ${site.address} (${site.street}): لابتوبات Dell و HP فئة الأعمال، سماعات، ماوس وكيبورد جيمنج، فلاشات وهاردات SSD، راوترات وشبكات، كاميرات مراقبة، رسيفرات وTV Box. اطلب على واتساب ${site.phone}.`;
 const ld = {
@@ -94,7 +95,7 @@ const icons = {
   <meta property="og:description" content={site.tagline} />
   <link rel="apple-touch-icon" href={asset("apple-touch-icon.png")} />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content={new URL(B, Astro.site).href} />
+  <meta property="og:url" content={pageUrl} />
   <meta property="og:site_name" content={site.fullName} />
   <meta property="og:image" content={new URL(asset("og.jpg"), Astro.site).href} />
   <meta property="og:image:width" content="1200" />
